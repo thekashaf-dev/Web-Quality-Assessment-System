@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Web Quality Monitor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark: #171717;
+            --dark-green: #254B3B;
+            --emerald: #2F855A;
+            --emerald-hover: #276749;
+            --mint: #B7E4C7;
+            --background: #F5F3ED;
+            --white: #FFFFFF;
+            --text: #26332D;
+            --muted: #718078;
+            --border: #E3E9E3;
+            --soft-green: #E8F3EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: var(--dark);
+            color: white;
+            padding: 28px 18px;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 800;
+            padding: 0 12px 35px;
+            line-height: 1.5;
+            color: white;
+        }
+
+        .brand span {
+            color: var(--mint);
+        }
+
+        .menu-label {
+            color: #9BA89F;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin-bottom: 13px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #C4CEC7;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--dark-green);
+            color: white;
+        }
+
+        .sidebar a.active {
+            border-left: 3px solid var(--mint);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .sidebar-bottom a:last-child {
+            color: #E7A5A5;
+        }
+
+        /* MAIN AREA */
+
+        .main-area {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            min-width: 0;
+        }
+
+        /* TOP BAR */
+
+        .topbar {
+            height: 78px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+        }
+
+        .topbar h2 {
+            font-size: 20px;
+            color: var(--dark-green);
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--soft-green);
+            color: var(--dark-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        /* CONTENT */
+
+        .content {
+            padding: 32px 35px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 27px;
+            gap: 15px;
+        }
+
+        .welcome h1 {
+            font-size: 25px;
+            margin-bottom: 7px;
+            color: var(--dark-green);
+        }
+
+        .welcome p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .view-btn {
+            background: var(--emerald);
+            color: white;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .view-btn:hover {
+            background: var(--emerald-hover);
+        }
+
+        /* STAT CARDS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 21px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 3px 12px rgba(23, 23, 23, 0.035);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(23, 23, 23, 0.07);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .stat-title {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: var(--soft-green);
+            color: var(--emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--dark-green);
+        }
+
+        .stat-subtitle {
+            color: #89958D;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .green {
+            color: var(--emerald);
+        }
+
+        .red {
+            color: #C65B5B;
+        }
+
+        /* PANELS */
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(23, 23, 23, 0.035);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .panel-heading h2 {
+            font-size: 16px;
+            color: var(--dark-green);
+        }
+
+        .panel-heading a {
+            color: var(--emerald);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .panel-heading a:hover {
+            color: var(--emerald-hover);
+        }
+
+        /* SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .summary-box {
+            background: #F3F7F3;
+            border: 1px solid #E8EFE8;
+            border-radius: 9px;
+            padding: 18px;
+        }
+
+        .summary-box p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 9px;
+        }
+
+        .summary-box h3 {
+            font-size: 23px;
+            color: var(--dark-green);
+        }
+
+        /* QUALITY PROGRESS */
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #E5EDE6;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--emerald);
+            border-radius: 20px;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th {
+            background: #EDF4EE;
+            color: var(--dark-green);
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            padding: 14px 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #EDF0EB;
+            color: #526158;
+            font-size: 12px;
+        }
+
+        tbody tr:hover {
+            background: #F5F8F4;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .available {
+            background: #DDF2E3;
+            color: #267346;
+        }
+
+        .unavailable {
+            background: #FCE5E2;
+            color: #B83E3E;
+        }
+
+        .neutral {
+            background: #EEF0EC;
+            color: #66736A;
+        }
+
+        .score {
+            font-weight: 700;
+            color: var(--emerald);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 68px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                font-size: 0;
+                padding: 5px 0 30px;
+                text-align: center;
+            }
+
+            .brand span {
+                font-size: 22px;
+            }
+
+            .menu-label,
+            .sidebar a .nav-text {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 14px 5px;
+                font-size: 19px;
+            }
+
+            .main-area {
+                margin-left: 68px;
+                width: calc(100% - 68px);
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .topbar h2 {
+                font-size: 16px;
+            }
+
+            .content {
+                padding: 20px 13px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 20px;
+            }
+
+            .welcome {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                WEB <span>MONITOR.</span>
+            </div>
+
+            <p class="menu-label">MAIN MENU</p>
+
+            <a href="/dashboard" class="active">
+                <span>▦</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="/websites">
+                <span>◉</span>
+                <span class="nav-text">Manage Websites</span>
+            </a>
+
+            <a href="/reports">
+                <span>▤</span>
+                <span class="nav-text">Assessment Reports</span>
+            </a>
+
+            <div class="sidebar-bottom">
+
+                <a href="/">
+                    <span>⌂</span>
+                    <span class="nav-text">Home</span>
+                </a>
+
+                <a href="/logout">
+                    <span>↪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+        <div class="main-area">
+
+            <div class="topbar">
+
+                <h2>Dashboard Overview</h2>
+
+                <div class="admin-profile">
+                    <div class="avatar">A</div>
+                    <span>Administrator</span>
+                </div>
+
+            </div>
+
+            <main class="content">
+
+                <div class="welcome">
+
+                    <div>
+                        <h1>Welcome Back, Admin!</h1>
+                        <p>Here's what's happening with your websites today.</p>
+                    </div>
+
+                    <a href="/websites" class="view-btn">
+                        + Manage Websites
+                    </a>
+
+                </div>
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-title">TOTAL WEBSITES</span>
+                            <span class="stat-icon">◉</span>
+                        </div>
+                        <div class="stat-number">{{ total_websites }}</div>
+                        <p class="stat-subtitle">Registered websites</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-title">TOTAL ASSESSMENTS</span>
+                            <span class="stat-icon">▤</span>
+                        </div>
+                        <div class="stat-number">{{ total_assessments }}</div>
+                        <p class="stat-subtitle">Completed assessment records</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-title">AVAILABLE WEBSITES</span>
+                            <span class="stat-icon">✓</span>
+                        </div>
+                        <div class="stat-number green">{{ available_websites }}</div>
+                        <p class="stat-subtitle">Successfully responding</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-title">UNAVAILABLE WEBSITES</span>
+                            <span class="stat-icon">!</span>
+                        </div>
+                        <div class="stat-number red">{{ unavailable_websites }}</div>
+                        <p class="stat-subtitle">Not responding correctly</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-title">BROKEN LINKS</span>
+                            <span class="stat-icon">↗</span>
+                        </div>
+                        <div class="stat-number">{{ total_broken_links }}</div>
+                        <p class="stat-subtitle">Detected in latest checks</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-title">QUALITY SCORE</span>
+                            <span class="stat-icon">★</span>
+                        </div>
+                        <div class="stat-number">{{ average_quality_score }}/100</div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: {{ average_quality_score }}%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-title">AVG RESPONSE TIME</span>
+                            <span class="stat-icon">◷</span>
+                        </div>
+                        <div class="stat-number">{{ avg_response_time }}s</div>
+                        <p class="stat-subtitle">Average response duration</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-title">MONITORED WEBSITES</span>
+                            <span class="stat-icon">◎</span>
+                        </div>
+                        <div class="stat-number">{{ monitored_websites }}</div>
+                        <p class="stat-subtitle">{{ monitoring_status }}</p>
+                    </div>
+
+                </section>
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Assessment Summary</h2>
+                    </div>
+
+                    <div class="summary-grid">
+
+                        <div class="summary-box">
+                            <p>Successful Checks</p>
+                            <h3 class="green">{{ successful_checks }}</h3>
+                        </div>
+
+                        <div class="summary-box">
+                            <p>Failed Checks</p>
+                            <h3 class="red">{{ failed_checks }}</h3>
+                        </div>
+
+                        <div class="summary-box">
+                            <p>Monitoring Status</p>
+                            <h3 style="font-size:17px;">
+                                {{ monitoring_status }}
+                            </h3>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Recent Assessments</h2>
+                        <a href="/reports">View All Reports →</a>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        {% if recent_assessments %}
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Website</th>
+                                    <th>Availability</th>
+                                    <th>Response Time</th>
+                                    <th>Quality Score</th>
+                                    <th>Broken Links</th>
+                                    <th>Functional Result</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for item in recent_assessments %}
+
+                                <tr>
+                                    <td><strong>{{ item[0] }}</strong></td>
+
+                                    <td>
+                                        {% if item[1] == "Available" %}
+                                        <span class="status available">Available</span>
+                                        {% elif item[1] == "Unavailable" %}
+                                        <span class="status unavailable">Unavailable</span>
+                                        {% else %}
+                                        <span class="status neutral">Not Checked</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if item[2] is not none %}
+                                        {{ item[2] }} sec
+                                        {% else %}
+                                        N/A
+                                        {% endif %}
+                                    </td>
+
+                                    <td class="score">
+                                        {% if item[3] is not none %}
+                                        {{ item[3] }}/100
+                                        {% else %}
+                                        N/A
+                                        {% endif %}
+                                    </td>
+
+                                    <td>{{ item[4] or 0 }}</td>
+                                    <td>{{ item[5] or 'Not Checked' }}</td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                        {% else %}
+
+                        <div class="empty">
+                            No assessment records available yet.
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Latest Website Assessments</h2>
+                        <a href="/websites">Manage Websites →</a>
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        {% if latest_assessments %}
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Website</th>
+                                    <th>Status</th>
+                                    <th>HTTP Code</th>
+                                    <th>Response Time</th>
+                                    <th>Broken Links</th>
+                                    <th>Functional Result</th>
+                                    <th>Quality Score</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for item in latest_assessments %}
+
+                                <tr>
+                                    <td><strong>{{ item[0] }}</strong></td>
+
+                                    <td>
+                                        {% if item[1] == "Available" %}
+                                        <span class="status available">Available</span>
+                                        {% elif item[1] == "Unavailable" %}
+                                        <span class="status unavailable">Unavailable</span>
+                                        {% else %}
+                                        <span class="status neutral">Not Checked</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>{{ item[2] if item[2] is not none else 'N/A' }}</td>
+
+                                    <td>
+                                        {% if item[3] is not none %}
+                                        {{ item[3] }} sec
+                                        {% else %}
+                                        N/A
+                                        {% endif %}
+                                    </td>
+
+                                    <td>{{ item[4] or 0 }}</td>
+                                    <td>{{ item[5] or 'Not Checked' }}</td>
+
+                                    <td class="score">
+                                        {{ item[6] if item[6] is not none else 'N/A' }}
+                                    </td>
+
+                                    <td>{{ item[7] or 'Not Available' }}</td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                        {% else %}
+
+                        <div class="empty">
+                            No website assessments available yet.
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+            </main>
+
+            <footer>
+                © 2026 Web Quality Monitor | Automated Website Quality Assessment System
+            </footer>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Website | Web Monitor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --dark: #171717;
+            --dark-green: #254B3B;
+            --emerald: #2F855A;
+            --emerald-hover: #276749;
+            --mint: #B7E4C7;
+            --background: #F5F3ED;
+            --white: #FFFFFF;
+            --text: #26332D;
+            --muted: #718078;
+            --border: #E3E9E3;
+            --soft-green: #E8F3EB;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: var(--dark);
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 45px;
+            padding-left: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--mint);
+        }
+
+        .sidebar a {
+            display: block;
+            color: #B8C8BF;
+            text-decoration: none;
+            padding: 14px 15px;
+            border-radius: 7px;
+            margin-bottom: 9px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--dark-green);
+            color: white;
+        }
+
+        .sidebar a.active {
+            border-left: 3px solid var(--mint);
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 40px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: var(--white);
+            padding: 20px 25px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(23, 23, 23, 0.04);
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: var(--dark-green);
+            font-size: 23px;
+        }
+
+        .admin-label {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* FORM CARD */
+
+        .content-card {
+            background: var(--white);
+            padding: 35px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            max-width: 750px;
+            box-shadow: 0 3px 15px rgba(23, 23, 23, 0.04);
+        }
+
+        .content-card h2 {
+            color: var(--dark-green);
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: #FCFDFC;
+            color: var(--text);
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 3px rgba(47, 133, 90, 0.12);
+        }
+
+        .form-group input::placeholder {
+            color: #A0AAA3;
+        }
+
+        /* BUTTONS */
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .update-btn {
+            background: var(--emerald);
+            color: white;
+            border: none;
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .update-btn:hover {
+            background: var(--emerald-hover);
+        }
+
+        .cancel-btn {
+            background: var(--soft-green);
+            color: var(--dark-green);
+            padding: 13px 23px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background: #D5EBDD;
+        }
+
+        /* INFO BOX */
+
+        .info-box {
+            background: var(--soft-green);
+            border-left: 4px solid var(--emerald);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 25px;
+            color: var(--dark-green);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 3px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .content-card {
+                padding: 22px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group a,
+            .button-group button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            WEB <span>MONITOR.</span>
+        </div>
+
+        <a href="/dashboard">▦ Dashboard</a>
+        <a href="/websites" class="active">🌐 Manage Websites</a>
+        <a href="/reports">▤ Assessment Reports</a>
+        <a href="/">⌂ Home</a>
+        <a href="/logout">↪ Logout</a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>Edit Website</h1>
+
+            <div class="admin-label">
+                Administrator
+            </div>
+
+        </div>
+
+        <div class="content-card">
+
+            <h2>Update Website Details</h2>
+
+            <p class="description">
+                Modify the website name or URL below.
+                Save your changes to update the website record.
+            </p>
+
+            <form method="POST">
+
+                <div class="form-group">
+
+                    <label for="website_name">Website Name</label>
+
+                    <input type="text" id="website_name" name="website_name" value="{{ website[1] }}"
+                        placeholder="Enter website name" required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="website_url">Website URL</label>
+
+                    <input type="url" id="website_url" name="website_url" value="{{ website[2] }}"
+                        placeholder="https://example.com" required>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" class="update-btn">
+                        Save Changes
+                    </button>
+
+                    <a href="/websites" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+            <div class="info-box">
+                <strong>Note:</strong>
+                Please ensure that the website URL is correct
+                before saving your changes.
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

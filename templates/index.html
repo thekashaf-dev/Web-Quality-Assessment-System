@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web Quality Monitor | Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F5F3ED;
+            color: #26332D;
+        }
+
+        header {
+            background: #171717;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #B7E4C7;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #D1E7D8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #B7E4C7;
+        }
+
+        .hero {
+            min-height: 480px;
+            padding: 85px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(135deg, #171717, #254B3B);
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(183, 228, 199, 0.14);
+            color: #B7E4C7;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #B7E4C7;
+        }
+
+        .hero p {
+            color: #D1E7D8;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: #2F855A;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            background: #276749;
+            transform: translateY(-2px);
+        }
+
+        .hero-panel {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(183, 228, 199, 0.25);
+            border-radius: 15px;
+            padding: 30px;
+            width: 310px;
+            min-width: 250px;
+        }
+
+        .hero-panel h3 {
+            margin-bottom: 22px;
+            font-size: 18px;
+            color: #FFFFFF;
+        }
+
+        .status-item {
+            background: rgba(255, 255, 255, 0.09);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 13px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #F5F3ED;
+            gap: 10px;
+        }
+
+        .status {
+            color: #B7E4C7;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #171717;
+            color: #D1E7D8;
+            padding: 23px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-panel {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 60px 7%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">
+            WEB <span>MONITOR.</span>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Admin Login</a>
+            <a href="/login">Dashboard</a>
+            <a href="/login">Websites</a>
+            <a href="/login">Reports</a>
+        </nav>
+
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                SMART WEBSITE QUALITY MONITORING
+            </div>
+
+            <h1>
+                Monitor Your Website
+                <span>Quality & Performance</span>
+            </h1>
+
+            <p>
+                A centralized platform to assess website availability,
+                monitor response time, identify broken links and evaluate
+                overall website quality.
+            </p>
+
+            <a href="/login" class="primary-btn">
+                Get Started →
+            </a>
+
+        </div>
+
+        <!-- Monitoring Overview -->
+        <div class="hero-panel">
+
+            <h3>Monitoring Overview</h3>
+
+            <div class="status-item">
+                <span>Website Availability</span>
+                <span class="status">Monitor</span>
+            </div>
+
+            <div class="status-item">
+                <span>Response Time</span>
+                <span class="status">Track</span>
+            </div>
+
+            <div class="status-item">
+                <span>Broken Links</span>
+                <span class="status">Check</span>
+            </div>
+
+            <div class="status-item">
+                <span>Quality Assessment</span>
+                <span class="status">Analyze</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        <p>
+            Web Quality Monitor | Automated Web Application Quality Assessment and Monitoring System
+        </p>
+    </footer>
+
+
+</body>
+
+</html>
