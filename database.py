@@ -1,24 +1,96 @@
 
 import sqlite3
 import os
+from dotenv import load_dotenv
 
-# Database path
+load_dotenv()
+
 DATABASE_PATH = os.environ.get(
     "DATABASE_PATH",
     os.path.join(os.path.dirname(__file__), "database.db")
 )
 
+USE_SQLITE = os.environ.get("USE_SQLITE", "").lower() == "true"
+
+
+class CursorAdapter:
+    def __init__(self, cursor):
+        self.cursor = cursor
+
+    def execute(self, query, params=()):
+        # Convert SQLite table-existence query to PostgreSQL
+        if "sqlite_master" in query:
+            query = """
+                SELECT table_name
+                FROM information_schema.tables
+                WHERE table_schema = 'public'
+                AND table_name = LOWER(%s)
+            """
+            params = (params[0],)
+
+        # Convert SQLite placeholders to PostgreSQL placeholders
+        query = query.replace("?", "%s")
+
+        self.cursor.execute(query, params)
+        return self
+
+    def fetchone(self):
+        return self.cursor.fetchone()
+
+    def fetchall(self):
+        return self.cursor.fetchall()
+
+    def close(self):
+        self.cursor.close()
+
+
+class ConnectionAdapter:
+    def __init__(self, connection):
+        self.connection = connection
+
+    def cursor(self):
+        return CursorAdapter(self.connection.cursor())
+
+    def execute(self, query, params=()):
+        if query.strip().upper().startswith("PRAGMA"):
+            return self.cursor()
+
+        cursor = self.connection.cursor()
+        cursor.execute(query.replace("?", "%s"), params)
+        return CursorAdapter(cursor)
+
+    def commit(self):
+        self.connection.commit()
+
+    def close(self):
+        self.connection.close()
+
 
 def get_db_connection():
-    return sqlite3.connect(DATABASE_PATH)
+
+    if USE_SQLITE or not os.environ.get("DATABASE_URL"):
+        return sqlite3.connect(DATABASE_PATH)
+
+    import psycopg
+
+    connection = psycopg.connect(
+        os.environ["DATABASE_URL"]
+    )
+
+    return ConnectionAdapter(connection)
 
 
 def create_database():
 
+    # Neon tables have already been created.
+    # Do not recreate them during deployment.
+    if not USE_SQLITE and os.environ.get("DATABASE_URL"):
+        print("Using existing Neon PostgreSQL database.")
+        return
+
     connection = get_db_connection()
     cursor = connection.cursor()
 
-    # Admin Table
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS Admin (
         admin_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,7 +101,6 @@ def create_database():
     )
     """)
 
-    # Website Table
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS Website (
         website_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -41,7 +112,6 @@ def create_database():
     )
     """)
 
-    # Assessment Table
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS Assessment (
         assessment_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -57,7 +127,6 @@ def create_database():
     )
     """)
 
-    # Monitoring Table
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS Monitoring (
         monitoring_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -69,7 +138,6 @@ def create_database():
     )
     """)
 
-    # Notification Table
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS Notification (
         notification_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -86,7 +154,7 @@ def create_database():
     connection.commit()
     connection.close()
 
-    print("Database and tables created successfully!")
+    print("SQLite database and tables created successfully!")
 
 
 if __name__ == "__main__":
